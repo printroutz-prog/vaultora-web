@@ -1,0 +1,310 @@
+:root {
+  font:
+    100%/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  color-scheme: dark;
+  color: #f1eefc;
+  background: #111626;
+  --muted: #bdc9e0;
+  --line: #5f6285;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2 {
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid #d7c7ff;
+  outline-offset: 3px;
+}
+.bar {
+  height: auto;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px clamp(16px, 4vw, 50px);
+  background: #1b2035;
+  border-bottom: 1px solid #4d456d;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+.badge {
+  color: #ecdcff;
+  background: #382b53;
+  border: 1px solid #8569ae;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+#lock {
+  margin-left: auto;
+}
+.access {
+  min-height: calc(100vh - 65px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  gap: 35px;
+  padding: clamp(24px, 6vw, 82px) clamp(16px, 5vw, 72px) 18px;
+  background:
+    linear-gradient(90deg, #10152880, #10152845 55%, #101528ab),
+    url("winter-alpine.png") center/cover;
+}
+.hero h1 {
+  font-size: clamp(2.7rem, 6vw, 6rem);
+  letter-spacing: -0.065em;
+  text-shadow: 0 3px 22px #050715;
+}
+.hero h1 em {
+  color: #d4c2ff;
+  font-style: normal;
+}
+.hero p {
+  max-width: 33ch;
+  color: #f0ebff;
+  margin-block: 14px 18px;
+  text-shadow: 0 2px 11px #000;
+}
+.card {
+  padding: clamp(18px, 4vw, 33px);
+  background: #181f34f5;
+  border: 1px solid #74749a;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+.card h2 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+}
+.card p,
+footer,
+#count {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+form {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #626785;
+  border-radius: 7px;
+  background: #111727;
+  padding: 8px 10px;
+  min-height: 44px;
+  font-size: 1rem;
+}
+input::file-selector-button {
+  margin-right: 7px;
+  border: 0;
+  padding: 5px;
+  background: #393052;
+  border-radius: 5px;
+  color: #efe4ff;
+}
+.primary,
+.quiet {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #756a9f;
+  border-radius: 8px;
+  background: #2c2945;
+  color: #f5eeff;
+}
+.primary {
+  background: #6247c6;
+  border-color: #aa96ff;
+  font-weight: 650;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+#auth-status:not(:empty) {
+  color: #ffdddd;
+}
+#reset {
+  margin-top: 12px;
+  background: transparent;
+}
+footer {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  text-shadow: 0 1px 6px #000;
+}
+#workspace {
+  max-width: 1220px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.75fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: clamp(16px, 4vw, 38px);
+}
+.library {
+  min-width: 0;
+}
+.library-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.library label {
+  margin-bottom: 10px;
+}
+#entries {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-height: 62vh;
+  overflow: auto;
+}
+#entries li + li {
+  margin-top: 5px;
+}
+.entry {
+  width: 100%;
+  display: block;
+  padding: 10px 13px;
+  text-align: left;
+  border: 1px solid #414b68;
+  background: #192135;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.entry[aria-current="true"] {
+  border-color: #b09bf3;
+  background: #30284f;
+}
+.entry small,
+.row small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+#details {
+  align-self: start;
+}
+#details h2 {
+  margin-bottom: 9px;
+}
+.row {
+  padding: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid #414967;
+}
+.row p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #f4eefe;
+  font-size: 1rem;
+}
+.row div:first-child {
+  min-width: 0;
+}
+.row-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.row-actions button {
+  min-height: 36px;
+}
+#message {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  background: #332954;
+  color: #fff;
+  border: 1px solid #8c77ce;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+@media (max-width: 730px) {
+  .access,
+  #workspace {
+    grid-template-columns: 1fr;
+  }
+  .access {
+    grid-template-rows: auto auto auto;
+    gap: 20px;
+  }
+  .bar {
+    gap: 8px;
+  }
+  .brand {
+    letter-spacing: 0.08em;
+  }
+  #entries {
+    max-height: 36vh;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 380px) {
+  .bar {
+    flex-wrap: wrap;
+  }
+  #lock {
+    margin-left: 0;
+  }
+}

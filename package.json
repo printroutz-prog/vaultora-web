@@ -1,0 +1,16 @@
+{
+  "name": "vaultora-web",
+  "version": "0.1.0-beta.1",
+  "description": "Encrypted read-only web vault for Vaultora",
+  "scripts": {
+    "build": "esbuild crypto-worker.js --bundle --platform=browser --target=safari17 --outfile=docs/crypto-worker.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "private": true
+}

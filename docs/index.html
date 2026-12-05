@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0d101d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <title>Vaultora · Web Vault Beta</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="apple-touch-icon" href="touch.png" />
+    <link rel="stylesheet" href="vault.css" />
+    <script src="vault.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href="https://printroutz-prog.github.io/vaultora/"
+        ><img src="mark.svg" width="32" height="32" alt="" />VAULTORA</a
+      >
+      <span class="badge">Web beta pre-release</span>
+      <button id="lock" class="quiet" type="button" hidden>Lock vault</button>
+    </header>
+    <main>
+      <section id="access" class="access">
+        <div class="hero">
+          <h1>Your digital life.<br /><em>Secured.</em></h1>
+          <p>Open your encrypted Vaultora backup on this iPad or browser.</p>
+        </div>
+        <div class="card">
+          <h2 id="auth-heading">Opening Vaultora</h2>
+          <p id="auth-description">
+            Checking encrypted storage on this device.
+          </p>
+          <form id="unlock-form" hidden>
+            <label id="file-field"
+              >Encrypted backup
+              <input
+                id="backup"
+                type="file"
+                accept=".vaultora,application/octet-stream"
+              />
+            </label>
+            <label
+              >Master passphrase
+              <input
+                id="pass"
+                type="password"
+                required
+                maxlength="1024"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </label>
+            <label id="pin-label"
+              >Web PIN
+              <input
+                id="pin"
+                type="password"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{8,12}"
+                maxlength="12"
+                autocomplete="off"
+                placeholder="8–12 digits"
+              />
+            </label>
+            <label id="repeat-field"
+              >Confirm web PIN
+              <input
+                id="repeat"
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]{8,12}"
+                maxlength="12"
+                autocomplete="off"
+              />
+            </label>
+            <button id="unlock" class="primary" type="submit">Unlock</button>
+          </form>
+          <p id="auth-status" role="status"></p>
+          <button id="reset" class="quiet" type="button" hidden>
+            Remove saved web copy
+          </button>
+          <noscript
+            ><p>
+              Enable JavaScript to unlock an encrypted backup in this browser.
+            </p></noscript
+          >
+        </div>
+        <footer>
+          <span>Read-only vault · No uploads</span
+          ><span>iPad Safari · Share → Add to Home Screen</span>
+        </footer>
+      </section>
+      <section id="workspace" hidden>
+        <div class="library">
+          <div class="library-title">
+            <h1>Your vault</h1>
+            <span id="count"></span>
+          </div>
+          <label
+            >Search entries
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              placeholder="Title, username, website, or tag"
+          /></label>
+          <label
+            >Vault
+            <select id="scope"></select
+          ></label>
+          <ul id="entries"></ul>
+        </div>
+        <article
+          id="details"
+          class="card"
+          aria-live="off"
+          tabindex="-1"
+        ></article>
+      </section>
+      <div id="message" role="status" hidden></div>
+    </main>
+  </body>
+</html>

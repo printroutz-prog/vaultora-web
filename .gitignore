@@ -1,0 +1,4 @@
+node_modules/
+*.vaultora
+*.vaultora.pin
+test-results/
